@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WanderWise – Travel Itinerary Guide</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="mainHeader">
+  <a class="logo" href="index.html">
+    <div class="logo-icon">✈</div>
+    <span class="logo-text">WanderWise</span>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#destinations" class="nav-link">Destinations</a></li>
+      <li><a href="#itinerary" class="nav-link">Itinerary</a></li>
+      <li><a href="#tips" class="nav-link">Travel Tips</a></li>
+      <li><a href="#itinerary" class="nav-link header-cta">Plan a Trip</a></li>
+    </ul>
+  </nav>
+  <div class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home"         onclick="closeMobileNav()">Home</a>
+  <a href="#destinations" onclick="closeMobileNav()">Destinations</a>
+  <a href="#itinerary"    onclick="closeMobileNav()">Plan a Trip</a>
+  <a href="#tips"         onclick="closeMobileNav()">Travel Tips</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Your Personal Travel Guide</div>
+    <h1>Discover the World <em>Your Way</em></h1>
+    <p>Ready-made itineraries, insider travel tips and a smart trip planner — all in one beautiful place. Start your next adventure today.</p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn btn-primary">🌍 Explore Destinations</a>
+      <a href="#itinerary"    class="btn btn-outline">🗺 Plan My Trip</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ===== STATS STRIP ===== -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-number">50+</span>
+    <div class="stat-label">Destinations</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">200+</span>
+    <div class="stat-label">City Guides</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">1,000+</span>
+    <div class="stat-label">Travel Tips</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">∞</span>
+    <div class="stat-label">Memories to Make</div>
+  </div>
+</div>
+
+<!-- ===== DESTINATIONS ===== -->
+<section class="destinations-section" id="destinations">
+  <div class="section-header reveal">
+    <div class="section-label">Explore the World</div>
+    <h2>Popular Destinations</h2>
+    <p>From ancient temples to golden coastlines — choose your next adventure below.</p>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar reveal" id="filterBar">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="Asia">Asia</button>
+    <button class="filter-btn" data-filter="Europe">Europe</button>
+    <button class="filter-btn" data-filter="Africa">Africa</button>
+    <button class="filter-btn" data-filter="South America">South America</button>
+  </div>
+
+  <div class="destinations-grid" id="destinationsGrid">
+    <!-- Rendered by JS -->
+  </div>
+</section>
+
+<!-- ===== FEATURED EXPERIENCES ===== -->
+<section class="experiences-section">
+  <div class="section-header reveal">
+    <div class="section-label">Handpicked for You</div>
+    <h2>Featured Experiences</h2>
+    <p>Extraordinary moments waiting to be lived.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&auto=format&fit=crop" alt="Japan Cherry Blossom"/>
+      <div class="exp-overlay">
+        <span class="exp-tag">Seasonal</span>
+        <h3>Japan in Cherry Blossom Season</h3>
+        <p>Two fleeting weeks each spring when Japan transforms into a pink dream — bucket list material.</p>
+      </div>
+    </div>
+    <div class="exp-card reveal">
+      <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&auto=format&fit=crop" alt="Morocco Sahara"/>
+      <div class="exp-overlay">
+        <span class="exp-tag">Adventure</span>
+        <h3>Sleep Under the Sahara Stars</h3>
+        <p>A desert camp in the Merzouga dunes — camel trek at sunset, campfire mint tea, silence so deep you hear the stars.</p>
+      </div>
+    </div>
+    <div class="exp-card reveal">
+      <img src="https://images.unsplash.com/photo-1555993539-1732b0258235?w=800&auto=format&fit=crop" alt="Italy Food"/>
+      <div class="exp-overlay">
+        <span class="exp-tag">Food & Wine</span>
+        <h3>Eat Your Way Through Italy</h3>
+        <p>A week of pasta-making, truffle hunting and Barolo tasting in Tuscany and Piedmont.</p>
+      </div>
+    </div>
+    <div class="exp-card reveal">
+      <img src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?w=800&auto=format&fit=crop" alt="Phuket Beach"/>
+      <div class="exp-overlay">
+        <span class="exp-tag">Beach</span>
+        <h3>Thailand's Hidden Island Beaches</h3>
+        <p>Beyond Phuket — the secret coves, limestone bays and longtail boats of the Trang Islands.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ITINERARY PLANNER ===== -->
+<section class="itinerary-section" id="itinerary">
+  <div class="itinerary-wrapper">
+    <div class="section-header reveal">
+      <div class="section-label">Smart Trip Planner</div>
+      <h2>Build Your Perfect Itinerary</h2>
+      <p>Tell us where you want to go, how long you have and what you love — we'll do the rest.</p>
+    </div>
+
+    <div class="itinerary-form reveal">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="destSelect">Destination</label>
+          <select id="destSelect">
+            <option value="">— Choose a destination —</option>
+            <optgroup label="🇯🇵 Japan">
+              <option value="tokyo">Tokyo</option>
+              <option value="kyoto">Kyoto</option>
+              <option value="osaka">Osaka</option>
+            </optgroup>
+            <optgroup label="🇫🇷 France">
+              <option value="paris">Paris</option>
+              <option value="nice">Nice</option>
+              <option value="lyon">Lyon</option>
+            </optgroup>
+            <optgroup label="🇲🇦 Morocco">
+              <option value="marrakech">Marrakech</option>
+              <option value="fes">Fès</option>
+              <option value="chefchaouen">Chefchaouen</option>
+            </optgroup>
+            <optgroup label="🇮🇹 Italy">
+              <option value="rome">Rome</option>
+              <option value="florence">Florence</option>
+              <option value="venice">Venice</option>
+            </optgroup>
+            <optgroup label="🇹🇭 Thailand">
+              <option value="bangkok">Bangkok</option>
+              <option value="chiangmai">Chiang Mai</option>
+              <option value="phuket">Phuket</option>
+            </optgroup>
+            <optgroup label="🇧🇷 Brazil">
+              <option value="rio">Rio de Janeiro</option>
+              <option value="saopaulo">São Paulo</option>
+              <option value="salvador">Salvador</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="daysInput">Number of Days</label>
+          <input type="number" id="daysInput" min="1" max="14" placeholder="e.g. 5" value="5"/>
+        </div>
+        <div class="form-group">
+          <label for="budgetSelect">Budget Level</label>
+          <select id="budgetSelect">
+            <option value="budget">💰 Budget Traveller</option>
+            <option value="mid" selected>💳 Mid-Range</option>
+            <option value="luxury">💎 Luxury</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Travel Style</label>
+          <select id="styleSelect">
+            <option value="balanced">⚖️ Balanced Mix</option>
+            <option value="culture">🏛 Culture & History</option>
+            <option value="food">🍜 Food & Nightlife</option>
+            <option value="nature">🌿 Nature & Adventure</option>
+            <option value="relax">🌊 Relaxed & Scenic</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom:24px">
+        <label>Interests (pick all that apply)</label>
+        <div class="interests-grid" id="interestsGrid">
+          <button class="interest-btn selected" data-interest="sightseeing">🏛 Sightseeing</button>
+          <button class="interest-btn selected" data-interest="food">🍜 Local Food</button>
+          <button class="interest-btn" data-interest="markets">🛍 Markets</button>
+          <button class="interest-btn" data-interest="nature">🌿 Nature</button>
+          <button class="interest-btn" data-interest="nightlife">🌃 Nightlife</button>
+          <button class="interest-btn" data-interest="art">🎨 Art & Museums</button>
+          <button class="interest-btn" data-interest="photography">📸 Photography</button>
+          <button class="interest-btn" data-interest="adventure">🧗 Adventure</button>
+        </div>
+      </div>
+
+      <button class="generate-btn" id="generateBtn">
+        <span>✨</span> Generate My Itinerary
+      </button>
+    </div>
+
+    <!-- Output -->
+    <div class="itinerary-output" id="itineraryOutput">
+      <div class="itinerary-header">
+        <h3 id="itineraryTitle">Your Tokyo Itinerary</h3>
+        <div class="itinerary-summary" id="itinerarySummary"></div>
+      </div>
+      <div id="itineraryDays"></div>
+      <button class="generate-btn" id="openCityBtn" style="max-width:320px;margin-top:8px">
+        <span>🏙</span> <span id="openCityBtnText">Explore City Guide</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TRAVEL TIPS ===== -->
+<section class="tips-section" id="tips">
+  <div class="section-header reveal">
+    <div class="section-label">Pro Advice</div>
+    <h2>Essential Travel Tips</h2>
+    <p>Wisdom from the road — making every trip smoother, safer and more memorable.</p>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card reveal">
+      <span class="tip-icon">🛂</span>
+      <h4>Visas & Documents</h4>
+      <p>Check visa requirements at least 3 months before departure. Always carry digital copies of your passport and travel insurance — keep them in your email too.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-icon">💊</span>
+      <h4>Health & Vaccinations</h4>
+      <p>Visit a travel clinic 6–8 weeks before departure. Carry a small pharmacy kit: antihistamine, diarrhoea tablets, antiseptic wipes and your prescriptions with doctor's letters.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-icon">💱</span>
+      <h4>Money & Cards</h4>
+      <p>Use a no-fee travel card (like Wise or Revolut) to avoid exchange rate markups. Always carry some local cash for markets, street food and rural areas.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-icon">📶</span>
+      <h4>Connectivity</h4>
+      <p>Buy a local SIM at the airport on arrival or use an eSIM app before you go. Download offline Google Maps for your destination — a lifesaver when data runs out.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-icon">🧳</span>
+      <h4>Packing Smart</h4>
+      <p>Roll, don't fold. Pack a day bag separately from your main case. Bring a universal adapter, a portable charger and one outfit more than you think you need.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-icon">🛡️</span>
+      <h4>Safety First</h4>
+      <p>Register with your embassy when travelling to high-risk regions. Share your itinerary with someone at home, use hotel safes and trust your instincts in unfamiliar situations.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-icon">🌍</span>
+      <h4>Respect Local Culture</h4>
+      <p>Research local customs before you arrive. Learn 5 words of the local language — hello, thank you, please, sorry and how much. Locals always appreciate the effort.</p>
+    </div>
+    <div class="tip-card reveal">
+      <span class="tip-icon">♻️</span>
+      <h4>Travel Responsibly</h4>
+      <p>Use a reusable water bottle with a filter. Choose locally owned accommodation and restaurants over international chains. Leave every place as beautiful as you found it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NEWSLETTER ===== -->
+<div class="newsletter">
+  <div class="newsletter-text">
+    <h2>Stay Inspired</h2>
+    <p>New itineraries, hidden gems and travel deals — straight to your inbox.</p>
+  </div>
+  <div class="newsletter-form">
+    <input type="email" id="newsletterEmail" placeholder="Your email address"/>
+    <button onclick="subscribeNewsletter()">Subscribe ✈</button>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a class="logo" href="index.html" style="color:rgba(255,255,255,.8)">
+        <div class="logo-icon">✈</div>
+        <span class="logo-text">WanderWise</span>
+      </a>
+      <p>Your personal travel guide to the world — beautifully simple, deeply informative, endlessly inspiring.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Destinations</h5>
+      <ul>
+        <li><a href="#destinations">Japan</a></li>
+        <li><a href="#destinations">France</a></li>
+        <li><a href="#destinations">Morocco</a></li>
+        <li><a href="#destinations">Italy</a></li>
+        <li><a href="#destinations">Thailand</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Features</h5>
+      <ul>
+        <li><a href="#itinerary">Trip Planner</a></li>
+        <li><a href="#tips">Travel Tips</a></li>
+        <li><a href="#destinations">City Guides</a></li>
+        <li><a href="#destinations">Hotels</a></li>
+        <li><a href="#destinations">Food Guides</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="#">About WanderWise</a></li>
+        <li><a href="#">Our Team</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 WanderWise · Made with ❤ by Hasham, Meenal & Nurudeen</p>
+    <div class="socials">
+      <a class="social-btn" href="#" aria-label="Instagram">📸</a>
+      <a class="social-btn" href="#" aria-label="Twitter">🐦</a>
+      <a class="social-btn" href="#" aria-label="YouTube">▶</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== CITY MODAL ===== -->
+<div class="modal-overlay" id="cityModal" onclick="handleModalClick(event)">
+  <div class="modal" id="modalContent">
+    <div class="modal-hero">
+      <img id="modalImg" src="" alt="City"/>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-hero-overlay">
+        <h2 id="modalTitle">City Name</h2>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p id="modalIntro" style="color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:28px;"></p>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="attractions">🏛 Attractions</button>
+        <button class="tab-btn" data-tab="food">🍜 Food & Drink</button>
+        <button class="tab-btn" data-tab="hotels">🏨 Hotels</button>
+        <button class="tab-btn" data-tab="tips">💡 Tips</button>
+      </div>
+
+      <div id="tab-attractions" class="tab-content active">
+        <div class="info-grid" id="attractionsGrid"></div>
+      </div>
+      <div id="tab-food" class="tab-content">
+        <div class="info-grid" id="foodGrid"></div>
+      </div>
+      <div id="tab-hotels" class="tab-content">
+        <div class="info-grid" id="hotelsGrid"></div>
+      </div>
+      <div id="tab-tips" class="tab-content">
+        <ul class="tips-list" id="tipsList"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
